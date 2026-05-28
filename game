@@ -1,0 +1,48 @@
+source code:
+import re
+import webbrowser
+def validate_password(password):
+"""
+Validates a password based on specified security constraints.
+Returns True if valid, or a string explaining the error.
+"""
+# Check minimum length
+if len(password) < 6:
+return "\t- Password must be at least 6 characters long."
+# Check maximum length
+if len(password) > 16:
+return "\t- Password cannot exceed 16 characters."
+# Check for at least one lowercase letter
+if not re.search("[a-z]", password):
+return "\t- Password must contain at least one lowercase letter (a-z)."
+# Check for at least one uppercase letter
+if not re.search("[A-Z]", password):
+return "\t- Password must contain at least one uppercase letter (A-Z)."
+# Check for at least one number
+if not re.search("[0-9]", password):
+return "\t- Password must contain at least one number (0-9)."
+# Check for at least one special character from [$#@]
+if not re.search("[$#@]", password):
+return "\t- Password must contain at least one special character ($, #, or @)."
+return True
+# You can change the website URL here
+SUCCESS_WEBSITE_URL = "https://www.lazada.com.my"
+print("Please enter a new password that meets the following criteria:")
+print("\t- At least 1 lowercase letter (a-z)")
+print("\t- At least 1 uppercase letter (A-Z)")
+print("\t- At least 1 number (0-9)")
+print("\t- At least 1 special character from [$, #, @]")
+print("\t- Minimum length: 6 characters")
+print("\t- Maximum length: 16 characters\n")
+# Loop to allow re-entry of password until valid
+while True:
+user_password = input("Enter your new password: ")
+validation_result = validate_password(user_password)
+if validation_result is True:
+print("\nPassword is VALID! Opening Lazada website...")
+webbrowser.open(SUCCESS_WEBSITE_URL)
+break # Exit the loop if password is valid
+else:
+print("\nPassword is INVALID.")
+print(validation_result)
+print("Please try again with the correct format.”)
